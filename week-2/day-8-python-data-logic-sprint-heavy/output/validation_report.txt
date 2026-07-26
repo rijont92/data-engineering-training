@@ -2,8 +2,8 @@ DATA VALIDATION REPORT
 ==================================================
 
 Raw records: 24
-Valid records: 20
-Invalid records: 4
+Valid records: 16
+Invalid records: 8
 
 Unique raw values before cleaning:
   Statuses:   Completed, cancelled, complete, completed, pending, returned
@@ -12,14 +12,18 @@ Unique raw values before cleaning:
   Channels:   Online, online, partner, store, unknown
 
 Unique values after cleaning (valid records only):
-  Statuses:   cancelled, completed, pending, returned
+  Statuses:   cancelled, completed, pending
   Cities:     Ferizaj, Mitrovica, Peja, Prishtina, Prizren, Vushtrri
   Categories: Accessories, Electronics, Office
-  Channels:   online, partner, store, unknown
+  Channels:   online, store
 
 Invalid record details:
 --------------------------------------------------
+Order ID 14: Invalid status
 Order ID 15: Missing customer name
+Order ID 16: Invalid channel
 Order ID 17: Quantity must be greater than 0
 Order ID 18: Quantity must be greater than 0
 Order ID 20: Price must be greater than 0
+Order ID 21: Invalid channel
+Order ID 24: Invalid channel

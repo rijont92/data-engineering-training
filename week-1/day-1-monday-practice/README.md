@@ -11,6 +11,7 @@ This folder contains Python exercises focused on solidifying Python basics for D
 - Safe handlers for empty inputs
 
 ## Project Structure
-- `monday_practice.py`: Contains basic processing tasks (Detyra 1 to 5) executed sequentially.
-- `student_report.py`: Contains modular report generator with helper functions and bonus task solutions (sorting, dynamic addition, top list, and empty check safety).
-- `daily_report.txt`: A concise text summary of today's learning and completed tasks.
+- `monday_practice.py`: Basic processing tasks organized with simple functions and a main guard.
+- `student_report.py`: Modular report generator with helper functions, bonus tasks, and `if __name__ == "__main__"`.
+- `data.py`: Shared student dataset used by both Python files (no duplicated data).
+- `daily_reflection.txt`: A concise text summary of today's learning and completed tasks.

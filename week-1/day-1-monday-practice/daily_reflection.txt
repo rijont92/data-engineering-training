@@ -1,0 +1,36 @@
+Daily Reflection - Monday Practice
+
+Today I worked on:
+- Python practice with lists and dictionaries
+- Filtering student data
+- Calculating averages and grouping data
+- Building a student report with reusable functions
+
+Completed tasks:
+- Task 1
+- Task 2
+- Task 3
+- Task 4
+- Task 5
+- Task 6
+
+Bonus tasks completed:
+- Sorting students by homework score
+- Top 3 students by combined score
+- Adding a new student (Valon) and regenerating the report
+- Testing the report with an empty student list
+
+Code improvements applied after feedback:
+- Shared dataset moved to data.py (no duplicate dataset)
+- student_report.py uses if __name__ == "__main__"
+- monday_practice.py organized with simple functions
+
+Biggest difficulty:
+- Working with loops and dictionaries together, especially when calculating averages and grouping data
+
+How I tried to solve it:
+- I went step by step using loops and if statements and tested everything in the terminal
+
+What I need to improve next:
+- Keep daily reflection accurate with the real work submitted
+- Continue organizing code with functions and shared data modules

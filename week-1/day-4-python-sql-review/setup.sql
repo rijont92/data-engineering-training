@@ -26,3 +26,6 @@ INSERT INTO orders VALUES
 (11,'Rina','Vushtrri','Laptop','Electronics',1,650,'cancelled','2026-07-06'),
 (12,'Arben','Ferizaj','Desk','Office',1,220,'pending','2026-07-06');
 
+
+-- Final verification
+SELECT * FROM orders;
