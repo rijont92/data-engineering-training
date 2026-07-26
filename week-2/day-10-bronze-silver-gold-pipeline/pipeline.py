@@ -134,6 +134,35 @@ def is_positive_number(value):
     except (ValueError, TypeError):
         return False
 
+
+def standardize_order_date(order_date):
+    """
+    Accept YYYY-MM-DD, or parse common formats and return YYYY-MM-DD.
+    Returns (standardized_date, None) on success, or (None, reason) on failure.
+    """
+    if not order_date or not str(order_date).strip():
+        return None, "missing_order_date"
+
+    value = str(order_date).strip()
+
+    # Already standard
+    try:
+        parsed = datetime.datetime.strptime(value, "%Y-%m-%d")
+        return parsed.strftime("%Y-%m-%d"), None
+    except ValueError:
+        pass
+
+    # Other common formats
+    for fmt in ("%Y/%m/%d", "%m-%d-%Y", "%d-%m-%Y", "%m/%d/%Y", "%d/%m/%Y"):
+        try:
+            parsed = datetime.datetime.strptime(value, fmt)
+            return parsed.strftime("%Y-%m-%d"), None
+        except ValueError:
+            continue
+
+    return None, "invalid_order_date_format"
+
+
 def build_lookup(rows, key_field):
     lookup = {}
     for row in rows:
@@ -164,9 +193,12 @@ def validate_order(order,customers_lookup,products_lookup,seen_order_ids):
     if not product_id or product_id not in products_lookup:
         return False,"invalid_product_id"
     
-    if not order.get("order_date"):
-        return False,"missing_order_date"
-    
+    standardized_date, date_reason = standardize_order_date(order.get("order_date"))
+    if date_reason:
+        return False, date_reason
+    # Attach standardized date for enrich_order / Silver storage
+    order["_standardized_order_date"] = standardized_date
+
     quantity = order.get("quantity")
     
     if not quantity:
@@ -224,7 +256,7 @@ def enrich_order(order,customer_lookup,products_lookup):
         "channel": normalize_channel(
             order["channel"]
         ),
-        "order_date": order["order_date"]
+        "order_date": order.get("_standardized_order_date", order["order_date"])
     }
     return enriched_order
 
@@ -333,25 +365,19 @@ def count_by_field(rows, field_name):
 
 
 def create_revenue_by_category(clean_orders):
-    report = {}
-    
-    for order in clean_orders:
-        if order["status"] != "completed":
-            continue
+    completed = [order for order in clean_orders if order["status"] == "completed"]
+    revenue = sum_by_group(completed, "category", "total_amount")
+    counts = count_by_field(completed, "category")
 
-        category = order["category"]
+    report = []
+    for category, completed_revenue in revenue.items():
+        report.append({
+            "category": category,
+            "completed_revenue": completed_revenue,
+            "total_completed_orders": counts.get(category, 0)
+        })
 
-        if category not in report:
-            report[category] = {
-                "category": category,
-                "completed_revenue": 0,
-                "total_completed_orders": 0
-            }
-
-        report[category]["completed_revenue"] += order["total_amount"]
-        report[category]["total_completed_orders"] += 1
-
-    return sorted(report.values(),key=lambda row: row["completed_revenue"],reverse=True)
+    return sorted(report, key=lambda row: row["completed_revenue"], reverse=True)
 
 
 def create_revenue_by_city(clean_orders):
@@ -493,7 +519,10 @@ def create_executive_summary(raw_orders,clean_orders,invalid_orders,revenue_by_c
         file.write(f"Top product: {top_product}\n")
         file.write(f"Most common invalid reason: {most_common_invalid_reason}\n")
         file.write(
-            "Business recommendation: Focus on the highest revenue category and reduce invalid orders by improving data validation and data quality before loading into the Silver layer.\n"
+            f"Business recommendation: With {invalid_orders_count} invalid orders "
+            f"(most common: {most_common_invalid_reason}), tighten source validation "
+            f"before Silver. Prioritize {top_category} as the top category driving "
+            f"completed revenue of {completed_revenue:.2f}.\n"
         )
 
 
@@ -617,6 +646,8 @@ def create_invalid_reasons_summary(invalid_orders):
 
 
 def detect_unsold_products(clean_products, clean_orders):
+    # "Unsold" = products with no COMPLETED sales revenue
+    # (they may still appear on pending/cancelled orders).
     sold_product_ids = set()
     for order in clean_orders:
         if order["status"] == "completed":

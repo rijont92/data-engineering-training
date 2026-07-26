@@ -2,10 +2,11 @@ Data Quality Report - Day 9
 ===========================
 
 Total raw orders: 20
-Valid orders: 13
-Invalid orders: 7
+Valid orders: 11
+Invalid orders: 9
 
 Invalid records by reason:
+- invalid_order_date_format: 2
 - missing_quantity: 1
 - invalid_customer_id: 1
 - invalid_product_id: 1
@@ -15,21 +16,20 @@ Invalid records by reason:
 - invalid_quantity: 1
 
 Status values after cleaning:
-- completed: 9
-- cancelled: 2
+- completed: 8
 - pending: 2
+- cancelled: 1
 
 Channel values after cleaning:
-- online: 7
+- online: 5
 - store: 5
 - unknown: 1
 
 City values after cleaning:
-- Vushtrri: 4
+- Vushtrri: 3
 - Prishtina: 4
 - Mitrovica: 2
 - Peja: 1
-- Prizren: 1
 - Ferizaj: 1
 
 Bronze input files checked:
@@ -42,6 +42,7 @@ Silver output files created:
 - invalid_orders.csv
 
 Main data quality problems found:
+- invalid_order_date_format
 - missing_quantity
 - invalid_customer_id
 - invalid_product_id

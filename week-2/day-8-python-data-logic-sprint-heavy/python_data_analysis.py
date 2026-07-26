@@ -62,11 +62,41 @@ def validate_order(order):
     if order["customer_name"].strip() == "":
         reasons.append("Missing customer name")
 
+    if not str(order.get("order_date", "")).strip():
+        reasons.append("Missing order date")
+
+    if not str(order.get("product", "")).strip():
+        reasons.append("Missing product")
+
+    if not str(order.get("city", "")).strip():
+        reasons.append("Missing city")
+
+    if not str(order.get("category", "")).strip():
+        reasons.append("Missing category")
+
+    if not str(order.get("channel", "")).strip():
+        reasons.append("Missing channel")
+
     if order["quantity"] <= 0:
         reasons.append("Quantity must be greater than 0")
 
     if order["price"] <= 0:
         reasons.append("Price must be greater than 0")
+
+    # Validate after normalize so variants like "complete"/"Completed" are accepted
+    raw_status = str(order.get("status", "")).strip()
+    if raw_status:
+        normalized_status = normalize_status(raw_status)
+        if normalized_status not in ["completed", "pending", "cancelled"]:
+            reasons.append("Invalid status")
+    else:
+        reasons.append("Invalid status")
+
+    raw_channel = str(order.get("channel", "")).strip()
+    if raw_channel:
+        normalized_channel = normalize_channel(raw_channel)
+        if normalized_channel not in ["online", "store"]:
+            reasons.append("Invalid channel")
 
     return reasons
 
@@ -140,6 +170,8 @@ def write_validation_report(raw_records, valid_orders, invalid_orders, cleaned_v
 
 
 def normalize_status(status):
+    # Map complete/completed -> completed; leave pending/cancelled as-is.
+    # Anything else stays unchanged so validate_order can reject it.
     s = status.strip().lower()
     if s in ["completed", "complete"]:
         return "completed"
@@ -257,6 +289,8 @@ def write_business_report(cleaned_valid_orders, invalid_orders):
 
         file.write("SECTION 1: KEY PERFORMANCE INDICATORS\n")
         file.write("-" * 50 + "\n")
+        file.write("Note: completed revenue comes from calculate_completed_revenue();\n")
+        file.write("      dimensional revenue from sum_revenue_by_field().\n\n")
         file.write(f"Total Completed Revenue: EUR {completed_revenue:,.2f}\n")
         file.write(f"Number of Completed Orders: {len(completed_orders)}\n")
         file.write(f"Non-Revenue Orders (pending/cancelled/returned): {non_revenue_count}\n")

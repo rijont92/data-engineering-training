@@ -2,107 +2,66 @@
 
 ## Overview
 
-This repository contains my learning progress, exercises, and projects completed during the Unity Tech Hub x Agilyti Data Engineering Training program.
+This repository contains my learning progress, exercises, and projects from the Unity Tech Hub x Agilyti Data Engineering / Databricks Training program.
 
-The training is organized into weekly modules, with 5 practice days each week. Each day focuses on different data engineering concepts, gradually building skills required to work with real-world data pipelines.
+Work is organized by week and day. Each day focuses on practical data engineering skills, from Python and SQL foundations to relational design and pipeline layers.
 
-## Training Structure
+## Repository structure
 
-The program follows a weekly learning structure:
+```text
+data-engineering-training/
+├── README.md
+├── week-1/
+│   ├── day-1-monday-practice/
+│   ├── day-2-practice/
+│   ├── day-3-sql-foundations/
+│   ├── day-4-python-sql-review/
+│   └── day-5-friday-data-sprint/
+├── week-2/
+│   ├── day-6-sql-business-reporting/
+│   ├── day-7-sql-detective-day/
+│   ├── day-8-python-data-logic-sprint-heavy/
+│   ├── day-9-csv-data-pipeline/
+│   └── day-10-bronze-silver-gold-pipeline/
+└── week-3/
+    ├── day-11-python-sql-pipeline-prep/
+    ├── day-12-relationships-foreign-keys/
+    ├── day-13-relationships-intensive/
+    ├── day-14-database-design-challenge/
+    └── day-15-advanced-relationships/
+```
 
-- Each week contains 5 training days.
-- Each day includes practical exercises, coding tasks, and documentation.
-- Tasks build from basic concepts into more advanced data processing and engineering workflows.
+## Topics covered
 
-Example structure:
-Data Engineering Training/
+### Python data processing
+- Lists, dictionaries, functions, loops, conditions
+- Filtering, aggregation, validation, cleaning
+- CSV processing and report generation
 
-├── Week-1/
-│ ├── Day-1/
-│ ├── Day-2/
-│ ├── Day-3/
-│ ├── Day-4/
-│ └── Day-5/
-│
-├── Week-2/
-│ ├── Day-1/
-│ ├── Day-2/
-│ ├── Day-3/
-│ ├── Day-4/
-│ └── Day-5/
-│
-└── ...
+### SQL and databases
+- SELECT, WHERE, ORDER BY, LIMIT, aliases, calculated columns
+- COUNT, SUM, AVG, GROUP BY, HAVING
+- JOINs, primary keys, foreign keys, constraints
+- Business reporting from relational models
 
+### Data engineering concepts
+- Raw → clean → report workflows
+- Bronze / Silver / Gold layered pipelines
+- Data quality checks and invalid-record handling
+- Trusted relational design before Databricks pipelines
 
-## Topics Covered
-
-During the training, I practiced:
-
-### Python Data Processing
-- Python fundamentals
-- Lists and dictionaries
-- Functions and reusable logic
-- Loops and conditions
-- Data filtering and transformation
-- CSV processing
-- Data validation and cleaning
-
-### SQL and Databases
-- SQL basics
-- SELECT queries
-- Filtering and sorting
-- Aggregations
-- GROUP BY
-- HAVING
-- JOIN operations
-- Business reporting queries
-
-### Data Engineering Concepts
-- Understanding data pipelines
-- Raw data processing
-- Data quality checks
-- Data transformation workflows
-- Preparing data for analysis
-- Generating reports from processed data
-
-### Tools Used
-
+## Tools used
 - Python
-- SQL
-- SQLite
-- Databricks concepts
+- SQL / SQLite
 - Git & GitHub
+- Databricks concepts
 
-## Learning Workflow
+## Learning workflow
 
-Throughout the training, each project follows a similar data engineering workflow:
-Raw Data
-↓
-Validation
-↓
-Cleaning
-↓
-Transformation
-↓
-Analysis
-↓
-Reporting
+```text
+Raw Data → Validation → Cleaning → Transformation → Analysis → Reporting
+```
 
+## Purpose
 
-## Repository Purpose
-
-This repository documents my progress throughout the Data Engineering Training program.
-
-Each week and day contains practical implementations, exercises, and reports that demonstrate my understanding of data processing, SQL analysis, and building reliable data workflows.
-
-## Skills Developed
-
-By completing these exercises, I developed experience with:
-
-- Writing Python scripts for data processing
-- Working with structured datasets
-- Improving data quality
-- Creating SQL business reports
-- Analyzing data using programming and queries
-- Organizing technical projects with documentation
-- Understanding the role of a data engineer in preparing reliable data
+This repository documents progress through the training program and shows how technical practice connects to business reporting and production-like data engineering habits.
