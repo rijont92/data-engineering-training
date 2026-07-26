@@ -1,0 +1,106 @@
+Day 15 - Advanced Relationships, Foreign Keys, Constraints and Reporting
+Unity Tech Hub x Agilyti - Data Engineering / Databricks Training
+
+Date:
+2026-07-26
+
+
+Project:
+SaaS Training Platform Relational Database
+
+
+Overview:
+Today I designed a more realistic business database with primary keys, foreign keys,
+constraints, bridge tables, and multi-table reporting queries.
+
+The main goal was to move from simple table creation to trusted relational design
+and manager-ready reporting.
+
+
+What I Built:
+
+- Designed a normalized SaaS platform model with connected tables:
+  - companies
+  - users
+  - plans
+  - subscriptions
+  - payments
+  - support_tickets
+  - features
+  - subscription_features (many-to-many bridge)
+
+- Enabled foreign keys with PRAGMA foreign_keys = ON
+- Used AUTOINCREMENT primary keys on every table
+- Added UNIQUE, NOT NULL, and CHECK constraints for data quality
+
+
+SQL Work Completed:
+
+- Part 1: Documented the data model in data_quality_notes.md
+- Part 2: Created schema.sql (re-runnable DROP + CREATE order)
+- Part 3: Seeded realistic sample data in seed_data.sql
+  - 6 companies
+  - 14 users
+  - 3 plans
+  - 7 subscriptions
+  - 13 payments
+  - 13 support tickets
+  - features + subscription_features bridge rows
+- Part 4: Wrote constraint_tests.sql with intentional invalid inserts
+- Part 5: Wrote relationship_queries.sql (INNER JOIN + LEFT JOIN proofs)
+- Part 6: Wrote business_reports.sql (queries 10-21)
+- Part 7: Completed advanced many-to-many challenge
+
+
+Seed Rules Followed:
+
+- Some companies have multiple users
+- Mix of active, paused, and cancelled subscriptions
+- Some subscriptions have multiple payments
+- Payments include paid, pending, and failed statuses
+- Some users have more than one support ticket
+- Nova Logistics has no support tickets (LEFT JOIN test)
+- Active Unity Soft subscription has a pending payment
+- Nova Logistics active subscription has no payments yet
+
+
+Key Concepts Learned:
+
+- Primary keys give every row a unique identity
+- Foreign keys protect relationships between tables
+- Bridge tables solve many-to-many relationships
+- CHECK constraints reject invalid business values
+- INNER JOIN returns only matching related rows
+- LEFT JOIN keeps parent rows even when child rows are missing
+- Trusted relational data is required before building Databricks pipelines
+
+
+Business Insights:
+
+- Enterprise plan generates the highest paid revenue
+- Some active subscriptions still have pending payments (finance risk)
+- Ticket volume is concentrated in companies with more active users
+- LEFT JOIN reveals companies/users/subscriptions with missing related activity
+- Executive summary combines company, plan, revenue, and ticket count
+
+
+Challenges:
+
+The main challenge was designing the drop order correctly so schema.sql can re-run,
+and planning seed data so LEFT JOIN and pending-payment reports actually return rows.
+
+
+What I Can Explain:
+
+- Why each table exists
+- Every PK and FK in the model
+- Why invalid relationships should be rejected
+- Why LEFT JOIN is useful for finding missing related data
+- Why one big flat table would be weaker
+- Top business insight from the reports
+
+
+Final Result:
+
+Completed a trusted SaaS relational database with enforced relationships,
+constraint tests, JOIN proofs, business reports, and a many-to-many bridge table.
