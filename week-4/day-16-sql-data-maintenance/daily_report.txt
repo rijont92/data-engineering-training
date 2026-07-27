@@ -1,0 +1,84 @@
+Day 16 - SQL Data Maintenance & Safe Business Updates
+Unity Tech Hub x Agilyti - Data Engineering / Databricks Training
+
+Date:
+2026-07-27
+
+
+Project:
+Safe SQL data maintenance for a training platform database
+
+
+Overview:
+Until now I mostly created tables, inserted data, joined tables, and built reports.
+Today I practiced what happens after data already exists: corrections, status changes,
+missing feedback, score updates, and safe delete decisions.
+
+
+What I Built:
+
+- setup.sql with students, programs, enrollments, sessions, attendance,
+  assignments, and submissions
+- update_queries.sql with SELECT before / UPDATE WHERE / SELECT after
+- delete_queries.sql with soft delete, blocked hard deletes, and safe hard deletes
+- null_and_case_queries.sql with IS NULL, COALESCE, and CASE WHEN
+- missing_data_reports.sql with LEFT JOIN gap reports
+- python_data_maintenance.py connecting SQL update/delete ideas to Python
+- maintenance_notes.md and README.md
+
+
+Safe UPDATE work completed:
+
+1. Corrected student city
+2. Corrected student email
+3. Changed program status planned -> active
+4. Soft-deleted enrollment (dropped) without deleting the student
+5. Corrected attendance marked absent by mistake
+6. Corrected submission score and feedback after review
+7. Normalized inconsistent city values (Prishtine/prishtina -> Prishtina)
+
+
+DELETE lessons:
+
+- Hard delete removes the row completely
+- Soft delete keeps history by changing status
+- Foreign keys block deleting students/assignments that still have related history
+- Safe hard delete only for orphan/test records
+
+
+NULL / CASE / LEFT JOIN lessons:
+
+- Use IS NULL, never = NULL
+- COALESCE makes reports readable when values are missing
+- CASE WHEN creates performance, attendance, and enrollment risk categories
+- LEFT JOIN finds missing submissions and missing attendance
+
+
+Key Concepts Learned:
+
+- Data maintenance protects trust after data already exists
+- WHERE is required for every UPDATE and DELETE
+- Soft delete is often safer for training history
+- Missing data reporting needs LEFT JOIN, not only INNER JOIN
+- Same maintenance ideas appear later in Databricks overwrite/append/merge work
+
+
+Challenges:
+
+Planning seed data carefully so UPDATE, soft delete, NULL feedback,
+and missing-submission LEFT JOIN reports all have meaningful rows.
+
+
+What I Can Explain:
+
+- Why careless UPDATE/DELETE is dangerous
+- Hard delete vs soft delete
+- IS NULL and COALESCE
+- CASE WHEN business categories
+- Why LEFT JOIN finds gaps INNER JOIN would hide
+
+
+Final Result:
+
+Completed a full Day 16 SQL maintenance practice with safe updates,
+careful deletes, NULL/CASE reporting, and missing-data LEFT JOIN reports.
