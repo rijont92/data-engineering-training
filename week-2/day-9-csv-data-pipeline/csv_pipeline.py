@@ -78,12 +78,14 @@ def normalize_city(city):
     return city_mapping.get(city, city.title())
 
 def normalize_channel(channel):
+    # Missing channel becomes "unknown" intentionally (allowed, not rejected)
+    # so those orders can still be analyzed separately in Silver/Gold.
     if not channel:
         return "unknown"
     channel = channel.strip().lower()
-    if channel in ["online","Online","web"]:
+    if channel in ["online", "web"]:
         return "online"
-    elif channel in ["store","Store"]:
+    elif channel == "store":
         return "store"
     else:
         return "unknown"
@@ -120,6 +122,14 @@ def validate_order(order,customers_lookup,products_lookup):
     
     if not order.get("order_date"):
         return False,"missing_order_date"
+
+    order_date = order.get("order_date", "").strip()
+    # Simple YYYY-MM-DD check (split or equivalent)
+    date_parts = order_date.split("-")
+    if len(date_parts) != 3 or not all(part.isdigit() for part in date_parts):
+        return False, "invalid_order_date_format"
+    if len(date_parts[0]) != 4 or len(date_parts[1]) != 2 or len(date_parts[2]) != 2:
+        return False, "invalid_order_date_format"
     
     quantity = order.get("quantity")
     

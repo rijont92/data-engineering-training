@@ -19,17 +19,18 @@ The pipeline standardizes inconsistent values before they are used.
 - Convert status values like "Completed", "complete", and "done" to "completed".
 - Convert city names to a consistent format (for example, "prishtina" becomes "Prishtina").
 - Convert channel values like "Online" and "web" to "online".
-- Replace missing channels with "unknown".
+- Replace missing channels with "unknown" intentionally. Missing channel is allowed (not rejected) so those orders remain in the clean data and can be analyzed separately.
 
 ## Validation rules:
 Each order is checked before it becomes clean data.
 - order_id must exist.
 - customer_id must exist and match a customer.
 - product_id must exist and match a product.
-- order_date must not be empty.
+- order_date must not be empty (`missing_order_date`).
+- order_date must be YYYY-MM-DD (`invalid_order_date_format` if present but wrong format).
 - quantity must be a positive integer.
 - status must be valid after normalization.
-- channel must be valid after normalization.
+- channel must be valid after normalization (`online`, `store`, or intentional `unknown` for missing).
 
 Invalid records are saved separately with the reason they failed validation.
 
@@ -48,6 +49,10 @@ It adds:
 
 ## Gold layer:
 The Gold layer contains business-ready reports created from the cleaned data. These reports are used for business analysis and decision-making.
+
+Gold outputs use two formats on purpose:
+- `.txt` files (for example `business_summary.txt`, `revenue_by_city.txt`) are human-readable summaries for quick review.
+- `.csv` files (for example `orders_clean.csv`, `completed_orders.csv`) are machine-readable rows for further reporting or joins.
 
 ## Business Output:
 The pipeline generates:

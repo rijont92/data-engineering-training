@@ -1,51 +1,55 @@
 # Data Pipeline Thinking - Day 3
 
-## Chosen business:
+## Chosen business
 Restaurant
 
-## Source Data:
-The source data comes from customer orders, menu items, quantities, prices, and order statuses.
-Customers create orders and the restaurant collects this information from the ordering system.
+## Source Data
+Customer orders come from the restaurant POS / ordering system.
+Each event includes: customer name, menu item, quantity, unit price, and order status.
 
-## Ingestion:
-The order data is collected and entered into the database.
-New customer orders are transferred from the restaurant system into SQL tables.
+## Ingestion
+Orders are collected from the ordering system and loaded into SQL tables.
+In this practice, ingestion is simulated with `INSERT INTO food_orders`.
 
-## Storage:
-The data is stored in database tables.
-For this project, the restaurant data is stored in the food_orders table.
+## Storage
+Data is stored in database tables with a clear raw-to-clean path:
 
-## Cleaning:
-Cleaning means improving the quality of the data.
-Examples:
-- Removing duplicate orders.
-- Fixing incorrect prices.
-- Checking missing customer names.
-- Making sure order statuses are correct.
+- `raw_food_orders` — source / landing copy of ingested orders
+- `clean_food_orders` — validated rows used for reporting
+- Practice table used in this folder: `food_orders`
 
-## Transformation:
-The raw data is transformed into useful information.
-Examples:
-- Calculate total order value using quantity * price.
-- Find the most popular food items.
-- Calculate completed sales revenue.
+## Cleaning
+Cleaning improves trust before reporting. Examples:
 
-## Business Output:
-The final output can be used for business decisions.
-Examples:
-- Daily sales reports.
-- Revenue dashboards.
-- Popular food item reports.
-- Completed and cancelled order analysis.
+- Remove duplicate `order_id` values
+- Fix incorrect prices or quantities
+- Reject missing customer names
+- Keep only allowed statuses: `completed`, `pending`, `cancelled`
 
-## Business questions we can answer:
+## Transformation
+Raw rows are transformed into useful metrics:
 
-1. Which food item generates the most revenue?
-2. How many orders are completed or cancelled?
-3. How much money did the restaurant earn from completed orders?
+- `total_amount = quantity * price`
+- Most popular food items by completed sales
+- Completed sales revenue only (exclude pending/cancelled)
 
-## Possible data problems:
+## Business Output
+Final trusted outputs for managers:
 
-1. Duplicate customer orders.
-2. Incorrect prices or quantities.
-3. Missing customer information.
+- `completed_revenue_by_item` — revenue by food item from completed orders
+- `daily_sales_report` — completed sales totals for the day
+- Popular item ranking and cancelled-order investigation list
+
+## Business questions we can answer
+
+1. Which food item generates the most completed revenue?
+2. How many orders are completed, pending, or cancelled?
+3. How much money did the restaurant earn from completed orders only?
+4. Which single completed order generated the highest revenue?
+
+## Possible data problems
+
+1. Duplicate customer orders
+2. Incorrect prices or quantities
+3. Missing customer information
+4. Pending/cancelled orders incorrectly counted as revenue

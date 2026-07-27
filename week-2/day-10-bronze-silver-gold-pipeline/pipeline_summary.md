@@ -41,6 +41,7 @@ Operations performed:
 - Removed duplicate customers.
 - Validated customer and product references.
 - Checked order quantities and required fields.
+- Standardized order dates to YYYY-MM-DD when possible; rejected unparseable dates.
 - Detected invalid orders.
 - Added calculated total order amounts.
 - Joined order data with customer and product information.
@@ -65,6 +66,7 @@ Generated reports:
 - revenue_by_customer.csv
 - top_products.csv
 - executive_summary.txt
+- unsold_products.csv (products with no completed sales revenue — not necessarily never ordered)
 
 These reports provide insights about:
 

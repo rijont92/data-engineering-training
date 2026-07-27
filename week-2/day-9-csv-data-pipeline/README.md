@@ -35,6 +35,8 @@ Contains business reports created from Silver data:
 ---
 
 ## Project Structure
+
+```
 data/
 ├── orders_raw.csv
 ├── customers_raw.csv
@@ -49,37 +51,38 @@ csv_pipeline.py
 pipeline_explanation.md
 daily_report.txt
 README.md
-
+```
 
 ---
 
 ## How To Run
 
-Run:
-
-```bash```
+```bash
 python csv_pipeline.py
+```
+
 The script will load CSV files, validate and clean data, create Silver outputs, and generate Gold reports.
 
-Outputs
+## Outputs
 
 Generated files:
 
-orders_clean.csv - validated clean orders
-invalid_orders.csv - rejected records with reasons
-data_quality_report.txt - data quality results
-business_summary.txt - business analysis report
-Additional revenue and ranking reports
-Why No Pandas?
+- orders_clean.csv - validated clean orders
+- invalid_orders.csv - rejected records with reasons
+- data_quality_report.txt - data quality results
+- business_summary.txt - business analysis report
+- Additional revenue and ranking reports
+
+## Why No Pandas?
 
 Pandas was not used because this practice focuses on understanding the core pipeline logic first.
 
 Manual Python logic helps understand:
 
-Data loading
-Validation
-Cleaning
-Joins using dictionaries
-Transformations
+- Data loading
+- Validation
+- Cleaning
+- Joins using dictionaries
+- Transformations
 
 These concepts are the foundation for larger tools like Spark and Databricks.

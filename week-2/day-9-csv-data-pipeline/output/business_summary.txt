@@ -1,28 +1,26 @@
 Business Summary - Day 9
 ========================
 
-Completed revenue: 1624.0
+Completed revenue: 1504.0
 
 Orders by status:
-- completed: 9
-- cancelled: 2
+- completed: 8
 - pending: 2
+- cancelled: 1
 
 Orders by city:
-- Vushtrri: 4
+- Vushtrri: 3
 - Prishtina: 4
 - Mitrovica: 2
 - Peja: 1
-- Prizren: 1
 - Ferizaj: 1
 
 Revenue by category:
 - Electronics: 1240.0
 - Accessories: 264.0
-- Office: 120.0
 
 Revenue by channel:
-- online: 930.0
+- online: 810.0
 - store: 670.0
 - unknown: 24.0
 

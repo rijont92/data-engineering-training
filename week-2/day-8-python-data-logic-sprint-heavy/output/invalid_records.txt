@@ -1,10 +1,20 @@
 INVALID RECORDS REPORT
 ==================================================
 
+Order ID: 14
+Customer: Elira
+Reasons:
+  - Invalid status
+
 Order ID: 15
 Customer: 
 Reasons:
   - Missing customer name
+
+Order ID: 16
+Customer: Bleron
+Reasons:
+  - Invalid channel
 
 Order ID: 17
 Customer: Medina
@@ -20,4 +30,14 @@ Order ID: 20
 Customer: Arta
 Reasons:
   - Price must be greater than 0
+
+Order ID: 21
+Customer: Leart
+Reasons:
+  - Invalid channel
+
+Order ID: 24
+Customer: Rina
+Reasons:
+  - Invalid channel
 
