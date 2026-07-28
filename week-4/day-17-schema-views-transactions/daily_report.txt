@@ -1,0 +1,125 @@
+Day 17 Daily Report
+Unity Tech Hub x Agilyti - Data Engineering / Databricks Training
+
+Topic:
+SQL Schema Evolution, Views, Transactions & Indexes
+
+
+Overview:
+Today I worked on database maintenance and learned how real databases evolve after they are already in use.
+
+The main focus was changing database structure safely, creating reusable reports, testing changes with transactions, and improving query performance with indexes.
+
+
+Tasks Completed:
+
+
+1. Schema Evolution (ALTER TABLE)
+
+I used ALTER TABLE to add new columns based on new business requirements.
+
+Added new fields:
+
+- phone_number to students
+- github_username to students
+- review_status to submissions
+- reviewed_at to submissions
+- corrected_at to attendance
+- difficulty_level to programs
+- task_type to assignments
+
+After adding columns, I used UPDATE statements to fill existing records and SELECT queries to verify the changes.
+
+
+2. SQL Views
+
+I created reusable SQL views for reporting.
+
+Created views:
+
+- student_profile_view
+- student_submission_report
+- attendance_summary_view
+- missing_feedback_view
+- student_performance_view
+- missing_submission_view
+
+These views helped simplify reporting queries by saving common JOIN and filtering logic.
+
+
+3. Transactions
+
+I practiced using transactions to make database changes safely.
+
+Completed:
+
+- Tested an update using ROLLBACK and verified that the old data returned.
+- Updated review information and saved the change using COMMIT.
+- Tested deleting a student with foreign key relationships and learned how databases protect related data.
+- Used soft delete by changing enrollment status instead of removing records.
+
+
+4. Indexes
+
+I created indexes to improve database search performance.
+
+Created indexes on:
+
+- submissions.student_id
+- submissions.assignment_id
+- attendance.session_id
+- attendance.student_id
+- enrollments.program_id
+
+These indexes help MySQL find related records faster when tables become larger.
+
+
+5. Integration Challenge
+
+I created:
+
+final_student_progress_view
+
+This report combines:
+
+- Student information
+- Contact details
+- GitHub username
+- Enrollment status
+- Assignment information
+- Scores
+- Performance level
+- Feedback status
+- Review status
+- Attendance status
+
+The view uses:
+
+- LEFT JOIN to include students without submissions.
+- CASE WHEN to classify performance.
+- COALESCE to handle missing feedback.
+
+
+What I Learned:
+
+- The difference between changing data and changing database structure.
+- How ALTER TABLE helps databases evolve.
+- How views create reusable reports.
+- How transactions protect data from mistakes.
+- How ROLLBACK and COMMIT work.
+- How indexes improve query performance.
+- How these concepts connect with real data engineering systems like Databricks.
+
+
+Challenges:
+
+- Understanding foreign key restrictions when deleting records.
+- Managing changes to an existing database without breaking relationships.
+- Learning when to use transactions before making risky updates.
+
+
+Conclusion:
+
+Day 17 helped me understand how data engineers maintain production databases safely.
+
+I learned that database work is not only about creating tables and inserting data, but also about managing changes, protecting data quality, creating useful reports, and improving performance as systems grow.
