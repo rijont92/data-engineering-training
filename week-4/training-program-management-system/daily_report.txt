@@ -1,0 +1,152 @@
+
+# Daily Report
+
+## Project:
+Training Program Management & Analytics System
+
+---
+
+# Day 1
+
+## Tasks Completed:
+
+During the first day, I focused on reviewing and improving the database structure. I checked all existing tables and relationships to make sure the design was correct and suitable for the required reports.
+
+I reviewed the relationships between:
+- Students and programs
+- Programs and sessions
+- Students and attendance
+- Students and assignments/submissions
+- Students and reviews
+
+I also verified the use of:
+- Primary keys
+- Foreign keys
+- Unique constraints
+- CHECK constraints
+
+After reviewing the structure, I tested different SQL queries to make sure the data could be retrieved correctly for management reports.
+
+I worked on reports such as:
+- Students with their enrolled programs
+- Attendance summaries
+- Average student scores
+- Submission counts
+- Students with missing submissions
+
+## Challenges:
+
+The main challenge was understanding how different tables should be connected in order to create accurate reports. Some reports required combining information from multiple tables using JOIN operations and aggregation functions.
+
+## What I Learned:
+
+I improved my understanding of relational database design and learned how important proper relationships are when creating reports from multiple tables.
+
+---
+
+# Day 2
+
+## Tasks Completed:
+
+On the second day, I focused on advanced database features including views, transactions, and indexes.
+
+I created several database views to make frequently used reports easier and more consistent.
+
+Created views for:
+- Student program overview
+- Student submission overview
+- Student attendance summary
+- Student risk analysis
+- Management dashboard
+
+I also created transaction tests to safely apply and test database changes.
+
+I tested:
+- UPDATE with ROLLBACK
+- UPDATE with COMMIT
+- Risky DELETE with ROLLBACK
+
+Before and after each transaction, I used SELECT queries to verify the changes and understand how transactions work.
+
+After that, I created indexes on commonly used columns such as:
+- student_id
+- program_id
+- session_id
+- assignment_id
+- email
+
+The purpose was to improve query performance when the database grows.
+
+## Challenges:
+
+The challenging part was deciding where indexes should be created and understanding that indexes improve performance but do not change the result of queries.
+
+Understanding transactions and the difference between saving changes with COMMIT and cancelling changes with ROLLBACK was also an important learning point.
+
+## What I Learned:
+
+I learned how views simplify reporting, how transactions protect data, and how indexes help databases search information faster.
+
+---
+
+# Day 3
+
+## Tasks Completed:
+
+On the final day, I worked on the final manager report and project documentation.
+
+I created the Final Manager Report which combines important student information into one report for management.
+
+The report includes:
+- Student name
+- Program name
+- Attendance rate
+- Average score
+- Missing submissions
+- Missing feedback
+- Review information
+- Final status
+- Recommended next action
+
+I created business logic using CASE statements to automatically decide:
+
+- Students ready for the next phase
+- Students needing extra practice
+- Students requiring individual follow-up
+- Students with not enough data
+
+I also completed the README.md documentation.
+
+The README explains:
+- Project goal
+- Client problem
+- Database design
+- Table purposes
+- Relationships
+- Primary keys and foreign keys
+- Constraints
+- Reports
+- Views
+- Transactions
+- Indexes
+- Challenges and lessons learned
+
+Finally, I reviewed the whole project and checked that all SQL files were organized correctly.
+
+## Challenges:
+
+The hardest part was creating the final manager report because it required combining information from many different tables and applying business rules to generate meaningful recommendations.
+
+## What I Learned:
+
+Through this project, I improved my skills in database design, SQL reporting, data analysis, and creating solutions based on real business requirements.
+
+I also learned how important clean database structure is for generating accurate reports and making better decisions.
+
+---
+
+# Overall Summary:
+
+During these three days, I completed the final stages of the Training Program Management & Analytics System. I worked on reporting, database optimization, transactions, views, indexes, and documentation.
+
+This project helped me understand how databases are used in real-world systems to organize information, analyze performance, and support management decisions.
