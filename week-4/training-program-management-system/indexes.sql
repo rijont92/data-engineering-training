@@ -1,4 +1,3 @@
-
 -- indexes.sql
 
 
@@ -10,8 +9,8 @@ CREATE INDEX idx_students_email
 ON students(email);
 
 -- Reason:
--- Email përdoret shpesh për kërkim të një studenti.
--- Email është UNIQUE, por ky index e bën kërkimin më të shpejtë.
+-- Email is frequently used to search for a student.
+-- Email is UNIQUE, but this index makes queries faster.
 
 -- Query that benefits:
 -- SELECT *
@@ -28,8 +27,8 @@ CREATE INDEX idx_enrollments_student
 ON enrollments(student_id);
 
 -- Reason:
--- student_id përdoret shpesh në JOIN me students.
--- Ndihmon kur kërkojmë programet e një studenti.
+-- student_id is frequently used in JOINs with students.
+-- Helps when searching for a student's enrolled programs.
 
 -- Query that benefits:
 -- SELECT *
@@ -47,7 +46,7 @@ CREATE INDEX idx_enrollments_program
 ON enrollments(program_id);
 
 -- Reason:
--- Program reports shpesh grupojnë studentët sipas programit.
+-- Program reports frequently group students by program.
 
 -- Query that benefits:
 -- SELECT program_id, COUNT(student_id)
@@ -64,8 +63,7 @@ CREATE INDEX idx_attendance_student
 ON attendance(student_id);
 
 -- Reason:
--- Attendance summary kërkon shpesh të gjitha attendance records
--- për një student.
+-- Attendance summaries frequently retrieve all attendance records for a student.
 
 -- Query that benefits:
 -- SELECT *
@@ -82,7 +80,7 @@ CREATE INDEX idx_attendance_session
 ON attendance(session_id);
 
 -- Reason:
--- Ndihmon kur kërkojmë pjesëmarrjen në një session specifik.
+-- Helps when searching for attendance in a specific session.
 
 -- Query that benefits:
 -- SELECT *
@@ -99,8 +97,7 @@ CREATE INDEX idx_submissions_student
 ON submissions(student_id);
 
 -- Reason:
--- Shumë raporte matin performancën e studentëve
--- duke përdorur submissions.
+-- Many reports measure student performance using submissions.
 
 -- Query that benefits:
 -- SELECT AVG(score)
@@ -117,7 +114,7 @@ CREATE INDEX idx_submissions_assignment
 ON submissions(assignment_id);
 
 -- Reason:
--- Ndihmon kur kontrollojmë kush ka dorëzuar një assignment.
+-- Helps when checking who has submitted a specific assignment.
 
 -- Query that benefits:
 -- SELECT *
@@ -134,8 +131,7 @@ CREATE INDEX idx_submissions_score
 ON submissions(score);
 
 -- Reason:
--- Përdoret në raporte që kërkojnë studentët
--- me rezultate të ulëta ose të larta.
+-- Used in reports that search for students with high or low scores.
 
 -- Query that benefits:
 -- SELECT *

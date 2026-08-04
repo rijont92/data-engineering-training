@@ -45,7 +45,7 @@ VALUES
 ('Leard','Kalludra','2008-04-05','leard@gmail.com','049111113','Mitrovica','2026-07-01','active'),
 ('Melos','Beqiri','2008-11-20','melos@gmail.com','049111114','Peja','2026-07-01','active'),
 ('Ensar','Aliu','2008-07-18','ensar@gmail.com','049111115','Gjilan','2026-07-01','active'),
-('Urim','Avdiu','2008-06-09','urim.gmail.com','049111116','Prizren','2026-07-02','active'),
+('Urim','Avdiu','2008-06-09','urim.wrong@gmail.com','049111116','Prizren','2026-07-02','active'),
 ('Rijad','Shtitarica','2008-01-15','rijad@gmail.com','049111117','Ferizaj','2026-07-02','active'),
 ('Yllza','Azemi','2008-09-03','yllza@gmail.com','049111118','Prishtina','2026-07-02','active'),
 ('Eliesa','Krasniqi','2008-12-01','eliesa@gmail.com','049111119','Vushtrri','2026-07-02','active'),
@@ -160,16 +160,16 @@ VALUES
 
 -- REVIEWS
 INSERT INTO reviews
-(student_id,reviewer_id,review_date,review_score,comments,readiness_status)
+(student_id,reviewer_id,program_id,review_date,review_score,comments,readiness_status)
 VALUES
-(1,1,'2026-07-25',96,'Ready for internship','ready'),
-(2,2,'2026-07-25',88,'Strong SQL skills','ready'),
-(3,2,'2026-07-25',74,'Needs more Python practice','needs_practice'),
-(4,1,'2026-07-25',63,'Attendance should improve','needs_support'),
-(5,2,'2026-07-25',49,'Requires additional mentoring','needs_support'),
-(6,3,'2026-07-25',92,'Very good progress','ready'),
-(7,3,'2026-07-25',84,'Consistent performance','ready'),
-(8,3,'2026-07-25',70,NULL,'needs_practice'),
-(9,3,'2026-07-25',60,'Backend skills need improvement','needs_support');
+(1,1,1,'2026-07-25',96,'Ready for internship','ready'),
+(2,2,1,'2026-07-25',88,'Strong SQL skills','ready'),
+(3,2,1,'2026-07-25',74,'Needs more Python practice','needs_practice'),
+(4,1,1,'2026-07-25',63,'Attendance should improve','needs_support'),
+(5,2,1,'2026-07-25',49,'Requires additional mentoring','needs_support'),
+(6,3,2,'2026-07-25',92,'Very good progress','ready'),
+(7,3,2,'2026-07-25',84,'Consistent performance','ready'),
+(8,3,2,'2026-07-25',70,NULL,'needs_practice'),
+(9,3,2,'2026-07-25',60,'Backend skills need improvement','needs_support');
 
 SELECT * FROM students;

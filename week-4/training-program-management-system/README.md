@@ -384,6 +384,38 @@ Another challenging part was calculating business reports such as:
 
 ---
 
+# Database Design Decisions & Practices
+
+## Hard Delete vs. Soft Delete
+
+In a production environment, deleting data permanently using `DELETE` (Hard Delete) is risky and often undesirable because:
+1. It results in permanent data loss.
+2. It breaks historical reports and audit trails.
+3. It can cause cascading deletes that wipe out related records in child tables (e.g., deleting a student could delete all their submissions, attendance, and reviews).
+
+Instead, this system implements **Soft Delete** logic:
+- The `students` table has a `student_status` field (e.g., `'dropped'`, `'completed'`).
+- Instead of executing a dangerous `DELETE` query, we perform an `UPDATE` to set the status to `'dropped'` or `'inactive'`.
+- All standard business reports and queries filter for active students or handle dropped/completed statuses explicitly, preserving historical activity logs.
+
+## Data Protection & Transaction Safety
+
+To prevent accidental data loss from fat-finger queries (like `DELETE FROM students;` without a `WHERE` clause):
+- **Transactions & Rollback**: Dangerous delete operations or batch updates are executed inside a `START TRANSACTION;` block. We query and verify the changes in the temporary session, and then execute a `ROLLBACK;` to restore the table state. If the changes are correct and intentional, we execute `COMMIT;`.
+- **Enforcing Schema Validation**: The schema blocks invalid values at the database layer using `CHECK` constraints:
+  - Email formats must contain `@` and domain structures (`LIKE '%_@_%._%'`).
+  - Student status, enrollment status, program status, and attendance status are restricted to valid list values.
+  - Staff and program roles, as well as assignment types, are strictly validated.
+  - Submissions and reviews require scores between `0` and `100`.
+
+## Review Table Design Decisions
+
+Initially, the `reviews` table only connected `students` to `staff` members. However, students can participate in multiple programs over time. Linking a review only to a student created ambiguity regarding which program they were evaluated for.
+- **Program Association**: We added `program_id` to the `reviews` table, referencing `programs(program_id)`.
+- **Query Precision**: This connection ensures that program reports can link student reviews correctly to the correct program, preventing reviews from crossing over and corrupting evaluations in concurrent or different training programs.
+
+---
+
 # What I Can Explain Live
 
 I can explain:

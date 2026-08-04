@@ -82,10 +82,20 @@ WHERE LOWER(city) IN ('vushtrri', 'vushtrria');
 
 
 -- Test a dangerous delete and explain why it should not be done.
+-- To prevent actual data loss, we wrap it in a transaction and rollback.
+START TRANSACTION;
+
 SELECT * FROM students;
 
 -- DANGEROUS DELETE
 -- This deletes every student from the table
 DELETE FROM students;
 
+-- Check that table is indeed empty in this transaction context
+SELECT * FROM students;
+
+-- Cancel the delete to restore student records safely
+ROLLBACK;
+
+-- Verify all students are safely restored
 SELECT * FROM students;

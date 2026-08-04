@@ -87,57 +87,70 @@ JOIN assignments a
 WHERE sub.submission_status = 'reviewed';
 
 
--- Show students who are enrolled but do not have much activity yet.
+-- Show students who are enrolled but do not have much activity yet (less than or equal to 2 activities).
+-- Filters attendance and submissions to count only those belonging to the student's enrolled program.
+WITH student_activity AS (
+    SELECT
+        e.student_id,
+        e.program_id,
+        (
+            SELECT COUNT(DISTINCT a.attendance_id)
+            FROM attendance a
+            JOIN sessions ses ON a.session_id = ses.session_id
+            WHERE a.student_id = e.student_id AND ses.program_id = e.program_id
+        ) AS attendance_count,
+        (
+            SELECT COUNT(DISTINCT sub.submission_id)
+            FROM submissions sub
+            JOIN assignments ass ON sub.assignment_id = ass.assignment_id
+            WHERE sub.student_id = e.student_id AND ass.program_id = e.program_id
+        ) AS submission_count
+    FROM enrollments e
+    WHERE e.enrollment_status = 'active'
+)
 SELECT
-    s.student_id,
+    sa.student_id,
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     p.program_name,
-    COUNT(DISTINCT a.attendance_id) AS attendance_count,
-    COUNT(DISTINCT sub.submission_id) AS submission_count
-FROM students s
-JOIN enrollments e
-    ON s.student_id = e.student_id
-JOIN programs p
-    ON e.program_id = p.program_id
-LEFT JOIN attendance a
-    ON s.student_id = a.student_id
-LEFT JOIN submissions sub
-    ON s.student_id = sub.student_id
-WHERE e.enrollment_status = 'active'
-GROUP BY
-    s.student_id,
-    s.first_name,
-    s.last_name,
-    p.program_name
-HAVING
-    COUNT(DISTINCT a.attendance_id) + COUNT(DISTINCT sub.submission_id) <= 2;
-    
-    
+    sa.attendance_count,
+    sa.submission_count
+FROM student_activity sa
+JOIN students s ON sa.student_id = s.student_id
+JOIN programs p ON sa.program_id = p.program_id
+WHERE (sa.attendance_count + sa.submission_count) <= 2;
     
     
 -- Show a clean list that management could read without IDs only.
+-- Filters activity to the correct program.
+WITH student_activity AS (
+    SELECT
+        e.student_id,
+        e.program_id,
+        e.enrollment_status,
+        (
+            SELECT COUNT(DISTINCT a.attendance_id)
+            FROM attendance a
+            JOIN sessions ses ON a.session_id = ses.session_id
+            WHERE a.student_id = e.student_id AND ses.program_id = e.program_id
+        ) AS attendance_count,
+        (
+            SELECT COUNT(DISTINCT sub.submission_id)
+            FROM submissions sub
+            JOIN assignments ass ON sub.assignment_id = ass.assignment_id
+            WHERE sub.student_id = e.student_id AND ass.program_id = e.program_id
+        ) AS submission_count
+    FROM enrollments e
+    WHERE e.enrollment_status = 'active'
+)
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     p.program_name,
-    COUNT(DISTINCT a.attendance_id) AS sessions_attended,
-    COUNT(DISTINCT sub.submission_id) AS assignments_submitted,
-    e.enrollment_status
-FROM students s
-JOIN enrollments e
-    ON s.student_id = e.student_id
-JOIN programs p
-    ON e.program_id = p.program_id
-LEFT JOIN attendance a
-    ON s.student_id = a.student_id
-LEFT JOIN submissions sub
-    ON s.student_id = sub.student_id
-WHERE e.enrollment_status = 'active'
-GROUP BY
-    s.first_name,
-    s.last_name,
-    p.program_name,
-    e.enrollment_status
-HAVING
-    COUNT(DISTINCT a.attendance_id) + COUNT(DISTINCT sub.submission_id) <= 2
+    sa.attendance_count AS sessions_attended,
+    sa.submission_count AS assignments_submitted,
+    sa.enrollment_status
+FROM student_activity sa
+JOIN students s ON sa.student_id = s.student_id
+JOIN programs p ON sa.program_id = p.program_id
+WHERE (sa.attendance_count + sa.submission_count) <= 2
 ORDER BY
     student_name;

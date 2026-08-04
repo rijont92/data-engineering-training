@@ -15,15 +15,18 @@ AND sub.submission_id IS NULL;
 
 
 -- Students who have no submissions at all.
+-- Uses NOT EXISTS for clean syntax and performance.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name
 FROM students s
-LEFT JOIN submissions sub
-    ON s.student_id = sub.student_id
-WHERE sub.submission_id IS NULL;
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM submissions sub
+    WHERE sub.student_id = s.student_id
+);
 
 
--- Submissions without feedback
+-- Submissions without feedback.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     a.title AS assignment_title,
@@ -54,7 +57,8 @@ WHERE ses.session_id = 3
 AND a.attendance_id IS NULL;
 
 
--- Students without review or evaluation
+-- Students without review or evaluation for their specific program.
+-- Corrects program filtering by linking review program_id.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     p.program_name
@@ -65,10 +69,11 @@ JOIN programs p
     ON e.program_id = p.program_id
 LEFT JOIN reviews r
     ON s.student_id = r.student_id
+    AND p.program_id = r.program_id
 WHERE r.review_id IS NULL;
 
 
--- Programs without enough sessions.
+-- Programs without enough sessions (less than 5 sessions).
 SELECT
     p.program_name,
     COUNT(s.session_id) AS session_count
@@ -95,41 +100,42 @@ WHERE sub.submission_id IS NULL;
 
 
 -- Active students with no recent activity.
+-- Uses NOT EXISTS to check both submissions and attendance cleanly.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     s.email
 FROM students s
-LEFT JOIN submissions sub
-    ON s.student_id = sub.student_id
-LEFT JOIN attendance a
-    ON s.student_id = a.student_id
 WHERE s.student_status = 'active'
-GROUP BY
-    s.student_id,
-    s.first_name,
-    s.last_name,
-    s.email
-HAVING
-    MAX(sub.submitted_at) IS NULL
-    AND MAX(a.session_id) IS NULL;
+  AND NOT EXISTS (
+      SELECT 1 
+      FROM submissions sub 
+      WHERE sub.student_id = s.student_id
+  )
+  AND NOT EXISTS (
+      SELECT 1 
+      FROM attendance a 
+      WHERE a.student_id = s.student_id
+  );
+    
     
 -- Students who have attendance but no submission history.
+-- Uses EXISTS and NOT EXISTS to isolate active attenders with zero submissions.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name
 FROM students s
-JOIN attendance a
-    ON s.student_id = a.student_id
-LEFT JOIN submissions sub
-    ON s.student_id = sub.student_id
-WHERE sub.submission_id IS NULL
-GROUP BY
-    s.student_id,
-    s.first_name,
-    s.last_name;
+WHERE EXISTS (
+    SELECT 1 
+    FROM attendance a 
+    WHERE a.student_id = s.student_id
+)
+AND NOT EXISTS (
+    SELECT 1 
+    FROM submissions sub 
+    WHERE sub.student_id = s.student_id
+);
     
     
-    
--- Students who have submissions but no feedback yet
+-- Students who have submissions but no feedback yet.
 SELECT
     CONCAT(s.first_name, ' ', s.last_name) AS student_name,
     COUNT(sub.submission_id) AS submissions_without_feedback

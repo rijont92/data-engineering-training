@@ -19,7 +19,7 @@ CREATE TABLE students(
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
     date_of_birth DATETIME NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
     phone VARCHAR(15) NOT NULL,
     city VARCHAR(50) NOT NULL,
     registration_date DATETIME NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE staff (
     staff_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
     role VARCHAR(20) NOT NULL,
 
     CHECK (role IN ('instructor','mentor','support'))
@@ -57,6 +57,8 @@ CREATE TABLE program_staff (
     assigned_role VARCHAR(30) NOT NULL,
 
     UNIQUE(program_id, staff_id),
+
+    CHECK (assigned_role IN ('Lead Instructor','Instructor','Mentor','Support')),
 
     CONSTRAINT fk_programstaff_program
         FOREIGN KEY (program_id)
@@ -130,6 +132,8 @@ CREATE TABLE assignments (
     due_date DATE NOT NULL,
     assignment_type VARCHAR(30) NOT NULL,
 
+    CHECK (assignment_type IN ('Practice','Project')),
+
     CONSTRAINT fk_assignment_program
         FOREIGN KEY (program_id)
         REFERENCES programs(program_id)
@@ -168,6 +172,7 @@ CREATE TABLE reviews (
     review_id INT AUTO_INCREMENT PRIMARY KEY,
     student_id INT NOT NULL,
     reviewer_id INT NOT NULL,
+    program_id INT NOT NULL,
     review_date DATE NOT NULL,
     review_score DECIMAL(5,2),
 
@@ -185,5 +190,9 @@ CREATE TABLE reviews (
 
     CONSTRAINT fk_review_staff
         FOREIGN KEY (reviewer_id)
-        REFERENCES staff(staff_id)
+        REFERENCES staff(staff_id),
+
+    CONSTRAINT fk_review_program
+        FOREIGN KEY (program_id)
+        REFERENCES programs(program_id)
 );
